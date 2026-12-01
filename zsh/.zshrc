@@ -84,7 +84,7 @@ alias grep='grep --color=auto'
 alias cp='cp -i'
 alias mv='mv -i'
 set rmstar
-alias rm='echo "rm is disabled. Use trash or command rm instead."'
+alias rm='printf "rm is disabled. Use \"trash ARGS\" or \"command rm ARGS\" instead.\n"'
 
 if type 'fzf' > /dev/null; then
   function select-history() {
