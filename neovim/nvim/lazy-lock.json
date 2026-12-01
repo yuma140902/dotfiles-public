@@ -57,6 +57,7 @@
   "rustaceanvim": { "branch": "main", "commit": "cd58d8a4d82b67f046086eb78f04dd42058ccfcd" },
   "schemastore.nvim": { "branch": "main", "commit": "abc95e13502ff3acbed151de97667174b2e4132d" },
   "suda.vim": { "branch": "master", "commit": "c492741b4679b3cdd4d9e34138209784e061d916" },
+  "table-format.nvim": { "branch": "master", "commit": "b8f7f76481b617b1a9eedd68c7e113e96e91e9ed" },
   "telescope-github.nvim": { "branch": "master", "commit": "cdd3ce7d317729709821d33820c619be21b22948" },
   "telescope-undo.nvim": { "branch": "main", "commit": "928d0c2dc9606e01e2cc547196f48d2eaecf58e5" },
   "telescope.nvim": { "branch": "master", "commit": "1e1bab730218eaf97fce743be3f56e51075928ac" },

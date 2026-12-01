@@ -33,6 +33,7 @@ vim.api.nvim_create_user_command('Manual', function()
     '- `neotest` - `:Neotest summary`',
     '- `rustaceanvim` - `RustLsp *`',
     '- `nvim-lua-calc` - `:LCalc`, `<space>=`',
+    '- `table-format.nvim` - `:TableFormat`',
     '',
     '## その他のメモ',
     '',
