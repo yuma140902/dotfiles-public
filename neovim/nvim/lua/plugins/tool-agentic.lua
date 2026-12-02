@@ -10,6 +10,9 @@ return {
     local agentic = require 'agentic'
     agentic.setup {
       provider = 'codex-acp',
+      slash_commands = { auto_trigger = false },
+      file_picker = { auto_trigger = false },
+      keymaps = { prompt = { accept_completion = {} } },
       headers = {
         chat = function(parts, session)
           local header = parts.title

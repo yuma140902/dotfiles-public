@@ -99,6 +99,7 @@ return {
       cmdline = '[CMD]',
       cmdline_history = '[HIST]',
       conventionalcommits = '[CONV]',
+      agentic = '[AGENTIC]',
     }
 
     cmp.setup {
@@ -200,6 +201,62 @@ return {
         },
       })
     }
+
+    cmp.register_source('agentic', {
+      get_trigger_characters = function()
+        return { '/', '@' }
+      end,
+      get_keyword_pattern = function()
+        return [=[\%(^/\|\%(^\|[[:space:]]\)\zs@\)[^[:space:]]*]=]
+      end,
+      complete = function(_, params, callback)
+        local before = params.context.cursor_before_line
+        local commands = params.context.cursor.row == 1 and before:match('^/%S*$')
+        local files = before:match('^@%S*$') or before:match('%s@%S*$')
+        local items = {}
+
+        if commands or files then
+          local complete = commands and require('agentic.acp.slash_commands').complete_func
+              or require('agentic.ui.file_picker').complete_func
+          local kind = commands and cmp.lsp.CompletionItemKind.Keyword
+              or cmp.lsp.CompletionItemKind.File
+
+          for _, item in ipairs(complete(0, '')) do
+            items[#items + 1] = {
+              label = commands and '/' .. item.word or item.word,
+              documentation = item.info,
+              kind = kind,
+            }
+          end
+        end
+
+        callback { items = items }
+      end,
+    })
+
+    cmp.setup.filetype('AgenticInput', {
+      sources = cmp.config.sources(
+        { { name = 'agentic' } },
+        {
+          { name = 'buffer', option = { get_bufnrs = function() return vim.api.nvim_list_bufs() end } },
+          { name = 'path' }
+        }
+      ),
+    })
+
+    vim.api.nvim_create_autocmd('TextChangedI', {
+      group = vim.api.nvim_create_augroup('agentic_cmp', { clear = true }),
+      callback = function(args)
+        if vim.bo[args.buf].filetype ~= 'AgenticInput' then return end
+
+        -- nvim-cmp can skip the first TextChangedI event in a new buffer.
+        local row, col = unpack(vim.api.nvim_win_get_cursor(0))
+        local before = vim.api.nvim_get_current_line():sub(1, col)
+        if (row == 1 and before == '/') or before == '@' or before:match('%s@$') then
+          cmp.complete()
+        end
+      end,
+    })
 
     cmp.setup.filetype('gitcommit', {
       sources = cmp.config.sources({
