@@ -56,6 +56,11 @@ return {
       desc = 'コンテキストに追加せずにチャットをトグル',
     },
     {
+      '<space>en',
+      function() require 'agentic'.new_session() end,
+      desc = '新しいチャットセッションを作成',
+    },
+    {
       '<space>e<right>',
       function() require 'agentic'.add_selection_or_file_to_context() end,
       mode = { 'n', 'v' },
