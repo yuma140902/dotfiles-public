@@ -37,6 +37,8 @@ vim.opt.hlsearch = true
 vim.opt.ignorecase = true
 vim.opt.wildignorecase = true
 
+vim.ui.select = require 'rc.select'
+
 -- ターミナル
 local terminal_augroup = vim.api.nvim_create_augroup('terminal_augroup', { clear = true })
 
