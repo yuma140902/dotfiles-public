@@ -71,5 +71,10 @@ return {
       function() require 'agentic'.add_buffer_diagnostics() end,
       desc = 'バッファの診断をコンテキストに追加',
     },
+    {
+      '<space>e<space>',
+      function() require 'agentic'.rotate_layout() end,
+      desc = 'レイアウトを変更',
+    },
   },
 }
