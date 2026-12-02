@@ -13,4 +13,4 @@ if [ -z $PYTHON ]; then
   fi
 fi
 
-$PYTHON -m dotfileslib.main $*
+"$PYTHON" -m dotfileslib.main "$@"

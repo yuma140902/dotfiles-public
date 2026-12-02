@@ -27,6 +27,19 @@ cd ~/repos/dotfiles-public
 
 インストール可能なモジュールの一覧は `./dotfiles list` で確認できる。
 
+## Neovim プラグインの更新前レビュー
+
+Git とログイン済みの Codex CLI を用意し、lazy.nvim でプラグインをアップデートする前に実行するとよい。
+
+```sh
+./dotfiles review-nvim-plugins
+./dotfiles review-nvim-plugins oil.nvim nvim-treesitter
+```
+
+インストール済みの各プラグインについて、ローカルの `HEAD` を `lazy-lock.json` のブランチに対応する `origin` の最新コミットと比較する。
+差分はプラグイン単位で Codex に送信され、レビュー結果が表示される。レビュー結果は clean, incomplete, suspicious の 3 通りである。
+差分が大きすぎる場合等は手動レビューが必要という扱いになる。
+
 ## Mise
 
 Mise を使ってツール類のインストールができる。まず
