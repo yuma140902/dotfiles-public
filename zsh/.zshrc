@@ -101,6 +101,47 @@ zle -N edit-command-line
 bindkey "^K^K" kill-line
 bindkey "^K^L" edit-command-line
 
+function codex-command-line() {
+  [[ $BUFFER == *[^[:space:]]* ]] || return 0
+  if ! whence -p codex >/dev/null; then
+    zle -M 'Codex が見つかりません'
+    return 0
+  fi
+
+  local prompt="Generate a zsh command for the following request. The shell's OSTYPE is ${(qqq)OSTYPE}.
+Return only the command on one line, with no Markdown or explanation. Do not use tools or execute the command.
+If you cannot provide a command, return exactly NO_COMMAND.
+
+- Prefer sd to sed, rg to grep, and fd to find.
+
+Request:
+$BUFFER"
+  local suggestion
+
+  zle -R 'Codex でコマンドを生成中…'
+  if ! suggestion=$(command codex --ask-for-approval never exec \
+      --model gpt-6-luna \
+      --ignore-user-config --skip-git-repo-check --sandbox read-only --ephemeral \
+      --disable shell_tool --disable hooks --color never \
+      -c 'web_search="disabled"' -c 'project_doc_max_bytes=0' \
+      -c 'model_reasoning_effort="low"' \
+      "$prompt" </dev/null 2>/dev/null); then
+    zle -M 'Codex によるコマンド生成に失敗しました'
+    return 0
+  fi
+
+  if [[ $suggestion != *[^[:space:]]* || $suggestion == NO_COMMAND ||
+        $suggestion == *[[:cntrl:]]* || $suggestion == *'```'* ]]; then
+    zle -M 'Codex から単一行のコマンドを取得できませんでした'
+    return 0
+  fi
+
+  BUFFER=$suggestion
+  CURSOR=$#BUFFER
+}
+zle -N codex-command-line
+bindkey "^K^J" codex-command-line
+
 function backup() {
   if [ "$#" -ne 1 ]; then
     echo "Usage: backup <file>"
