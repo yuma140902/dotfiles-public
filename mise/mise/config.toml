@@ -79,7 +79,7 @@ compile = false
 
 node = "26.13.1"
 python = "3.15.2"
-rust = { version = "1.100.0", components = "rust-src,rust-analyzer" }
+rust = { version = "1.100.1", components = "rust-src,rust-analyzer" }
 go = "1.27.4"
 
 [bootstrap.packages]
