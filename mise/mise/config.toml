@@ -21,7 +21,7 @@ compile = false
 "aqua:jqlang/jq" = "1.8.2"
 "aqua:junegunn/fzf" = "0.75.0"
 "aqua:lsd-rs/lsd" = "1.2.0"
-"aqua:sharkdp/bat" = "0.26.1"
+"aqua:sharkdp/bat" = "0.27.0"
 "aqua:sharkdp/fd" = "10.5.2"
 "aqua:topgrade-rs/topgrade" = { version = "17.17.0", lazy = true, lazy_bins = ["topgrade"] }
 "cargo:random-output" = { version = "0.3.13", lazy = true, lazy_bins = ["random-output"] }
@@ -77,7 +77,7 @@ compile = false
 "cargo:samply" = { version = "0.13.1", lazy = true, lazy_bins = ["samply"] }
 "cargo:flamegraph" = { version = "0.6.15", lazy = true, lazy_bins = ["flamegraph", "cargo-flamegraph"] }
 
-node = "26.13.1"
+node = "26.14.0"
 python = "3.15.2"
 rust = { version = "1.100.1", components = "rust-src,rust-analyzer" }
 go = "1.27.4"
