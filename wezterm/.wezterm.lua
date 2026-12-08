@@ -1,7 +1,7 @@
 local wezterm = require 'wezterm'
 local config = wezterm.config_builder()
 
-if config.mux_enable_ssh_agent then
+if wezterm.version >= '20240509' then
   config.mux_enable_ssh_agent = false
 end
 
