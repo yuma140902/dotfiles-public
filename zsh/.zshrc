@@ -121,7 +121,7 @@ $BUFFER"
   zle -R 'Codex でコマンドを生成中…'
   if ! suggestion=$(command codex --ask-for-approval never exec \
       --model gpt-6-luna \
-      --ignore-user-config --skip-git-repo-check --sandbox read-only --ephemeral \
+      --skip-git-repo-check --sandbox read-only --ephemeral \
       --disable shell_tool --disable hooks --color never \
       -c 'web_search="disabled"' -c 'project_doc_max_bytes=0' \
       -c 'model_reasoning_effort="low"' \
