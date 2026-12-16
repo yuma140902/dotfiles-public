@@ -61,6 +61,11 @@ return {
       desc = '新しいチャットセッションを作成',
     },
     {
+      '<space>eR',
+      function() require 'agentic'.restore_session() end,
+      desc = '以前のチャットセッションを復元',
+    },
+    {
       '<space>e<right>',
       function() require 'agentic'.add_selection_or_file_to_context() end,
       mode = { 'n', 'v' },
