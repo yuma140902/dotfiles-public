@@ -13,7 +13,7 @@ compile = false
 # CLI tools
 "aqua:BurntSushi/ripgrep" = "16.0.0"
 "aqua:FiloSottile/age" = { version = "1.4.0", lazy = true, lazy_bins = ["age", "age-keygen"] }
-"aqua:ajeetdsouza/zoxide" = "0.10.0"
+"aqua:ajeetdsouza/zoxide" = "0.11.0"
 "aqua:aws/aws-cli" = { version = "2.43.7", os = ["linux"], lazy = true, lazy_bins = ["aws"] }
 "aqua:chmln/sd" = "1.1.0"
 "aqua:cloudflare/cloudflared" = "2026.12.2"
