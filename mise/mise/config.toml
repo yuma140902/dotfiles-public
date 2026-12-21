@@ -77,7 +77,7 @@ compile = false
 "cargo:samply" = { version = "0.13.1", lazy = true, lazy_bins = ["samply"] }
 "cargo:flamegraph" = { version = "0.6.15", lazy = true, lazy_bins = ["flamegraph", "cargo-flamegraph"] }
 
-node = "26.14.0"
+node = "26.15.0"
 python = "3.15.3"
 rust = { version = "1.100.1", components = "rust-src,rust-analyzer" }
 go = "1.27.5"
