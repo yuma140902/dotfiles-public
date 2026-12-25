@@ -151,6 +151,7 @@ def review_plugin(repo, branch, workspace):
     project_key = json.dumps(str(repo_path), ensure_ascii=False)
     run_checked([
         "codex", "--ask-for-approval", "never", "exec", "--sandbox", "read-only",
+        "--model", "gpt-6.2-sol", "-c", 'model_reasoning_effort="medium"',
         "--cd", str(repo_path),  "--ignore-rules", "--ephemeral",
         "--enable", "shell_tool", "--disable", "apps", "--disable", "plugins",
         "--disable", "hooks", "--disable", "browser_use", "--disable", "computer_use",
