@@ -158,6 +158,7 @@ def review_plugin(repo, branch, workspace):
         "-c", f'projects={{{project_key}={{trust_level="untrusted"}}}}',
         "-c", "project_doc_max_bytes=0", "-c", "allow_login_shell=false",
         "-c", "shell_environment_policy.ignore_default_excludes=false",
+        "-c", 'web_search="disabled"',
         "--output-schema", str(workspace / "schema.json"), "-o", str(result_file), REVIEW_PROMPT,
     ], cwd=workspace, input=review_input, stdout=subprocess.DEVNULL, timeout=600)
     result = json.loads(result_file.read_text(encoding="utf-8"))
