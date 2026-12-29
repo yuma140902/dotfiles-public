@@ -39,7 +39,7 @@ compile = false
 "npm:tiged" = { version = "2.12.8", lazy = true, lazy_bins = ["tiged"] }
 
 # Neovim
-"vfox:mise-plugins/vfox-neovim" = "0.12.6"
+"vfox:jdx/vfox-neovim" = "0.13.0"
 "aqua:tree-sitter/tree-sitter" = "0.27.3"
 
 # Language servers, linters and formatters
